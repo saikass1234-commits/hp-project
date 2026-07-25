@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteCraft（サイトクラフト）| ホームページ制作サービス</title>
+<style>
+  :root {
+    --bg: #030305;
+    --accent: #7c5cff;
+    --accent2: #00e5ff;
+    --text: #f2f2f7;
+    --muted: #9a9ab0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Segoe UI", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  .bg-glow {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(124,92,255,0.25), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(0,229,255,0.2), transparent 40%);
+    z-index: 0;
+    animation: pulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  section {
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- ヒーローセクション ---------- */
+  .hero {
+    text-align: center;
+    padding: 5.5rem 3rem 6rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    margin-bottom: 3rem;
+  }
+
+  .logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #0a0a12;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.08), 0 10px 30px rgba(124,92,255,0.4);
+  }
+
+  .brand-name {
+    font-size: 3.4rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.6rem;
+  }
+
+  .catch {
+    font-size: 1.2rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+  }
+
+  .catch strong {
+    color: var(--text);
+  }
+
+  .price-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .price-badge {
+    padding: 0.7rem 1.3rem;
+    border-radius: 14px;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.4);
+  }
+
+  .price-badge .label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .price-badge .value {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--accent2);
+  }
+
+  .price-badge .value small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    color: var(--bg);
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+  }
+
+  .btn-outline {
+    color: var(--text);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(124,92,255,0.4);
+  }
+
+  /* ---------- 共通セクション見出し ---------- */
+  .section-title {
+    font-size: 2.1rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+  }
+
+  /* ---------- サービス紹介セクション ---------- */
+  .service {
+    padding: 3rem 2rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    margin-bottom: 2.5rem;
+  }
+
+  .service p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 2;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ---------- 強みセクション ---------- */
+  .strengths {
+    margin-bottom: 2.5rem;
+  }
+
+  .strength-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .strength-card {
+    padding: 1.8rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    text-align: center;
+  }
+
+  .strength-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .strength-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+    color: var(--accent2);
+  }
+
+  .strength-card p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  /* ---------- お問い合わせセクション ---------- */
+  .contact {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+  }
+
+  .contact p {
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+    line-height: 1.8;
+  }
+
+  /* ---------- チャットボット ---------- */
+  .chat-toggle {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    border: none;
+    color: #0a0a12;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(124,92,255,0.5);
+    z-index: 10;
+    transition: transform 0.2s ease;
+  }
+
+  .chat-toggle:hover {
+    transform: scale(1.08);
+  }
+
+  .chat-panel {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 6rem;
+    width: min(340px, calc(100vw - 2rem));
+    max-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    background: rgba(15,15,22,0.95);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    backdrop-filter: blur(20px);
+    z-index: 10;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .chat-panel.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .chat-header {
+    padding: 1rem 1.2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #0a0a12;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-close {
+    background: none;
+    border: none;
+    color: #0a0a12;
+    font-size: 1.2rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .chat-msg {
+    max-width: 85%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .chat-msg.bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+  }
+
+  .chat-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #0a0a12;
+  }
+
+  .chat-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0 1rem 0.8rem;
+  }
+
+  .chat-quick button {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .chat-input-row {
+    display: flex;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+
+  .chat-input-row input:focus {
+    outline: none;
+  }
+
+  .chat-input-row button {
+    padding: 0 1.2rem;
+    background: none;
+    border: none;
+    color: var(--accent2);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ---------- レスポンシブ対応（スマホ） ---------- */
+  @media (max-width: 768px) {
+    main {
+      padding: 2.5rem 1.2rem 5rem;
+    }
+
+    .hero {
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    .brand-name {
+      font-size: 2.5rem;
+    }
+
+    .catch {
+      font-size: 1rem;
+    }
+
+    .strength-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+    }
+
+    .chat-panel {
+      right: 1rem;
+      left: 1rem;
+      width: auto;
+      bottom: 5.5rem;
+    }
+
+    .chat-toggle {
+      right: 1.2rem;
+      bottom: 1.2rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="grid-overlay"></div>
+
+  <main>
+    <!-- ヒーローセクション -->
+    <section class="hero">
+      <div class="logo">S</div>
+      <h1 class="brand-name">SiteCraft</h1>
+      <p class="catch">
+        「ホームページ、作ってみたいけど何から始めれば…」<br>
+        そんな方の想いを<strong>まるっとおまかせ</strong>で形にする、<br>
+        新進気鋭のホームページ制作サービスです。
+      </p>
+      <div class="price-badges">
+        <div class="price-badge">
+          <span class="label">初期制作費</span>
+          <span class="value">55,000<small>円（税込）〜</small></span>
+        </div>
+        <div class="price-badge">
+          <span class="label">月額費用</span>
+          <span class="value">4,980<small>円（税込）〜</small></span>
+        </div>
+      </div>
+      <div class="cta-group">
+        <button class="btn btn-primary" id="heroChatBtn">チャットで相談する</button>
+        <a class="btn btn-outline" href="mailto:0449saika@gmail.com">メールで問い合わせる</a>
+      </div>
+    </section>
+
+    <!-- サービス紹介セクション -->
+    <section class="service">
+      <h2 class="section-title">サービス紹介</h2>
+      <p>
+        SiteCraftは、これからホームページを作りたい個人・小さなお店・スタートアップの方に向けた
+        ホームページ制作サービスです。企画・デザインから公開まで専任スタッフが伴走するので、
+        専門知識がなくても安心してお任せいただけます。
+      </p>
+    </section>
+
+    <!-- 強みセクション -->
+    <section class="strengths">
+      <h2 class="section-title">選ばれる3つの理由</h2>
+      <p class="section-sub">新しいからこそできる、スピードと柔軟さがあります。</p>
+      <div class="strength-grid">
+        <div class="strength-card">
+          <div class="strength-icon">💬</div>
+          <h3>丁寧なヒアリング</h3>
+          <p>専門用語は使わず、要望をじっくりお伺い。初めての方でもまるっとおまかせできます。</p>
+        </div>
+        <div class="strength-card">
+          <div class="strength-icon">📱</div>
+          <h3>モダン＆レスポンシブ</h3>
+          <p>スマートフォンでも美しく表示される、洗練されたデザインを標準で提供します。</p>
+        </div>
+        <div class="strength-card">
+          <div class="strength-icon">🤖</div>
+          <h3>AIチャットボット搭載</h3>
+          <p>この公式サイト自体がチャットボット搭載サイトの実例。実装力をその場で体感できます。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせセクション -->
+    <section class="contact">
+      <h2 class="section-title">お問い合わせ</h2>
+      <p>
+        ホームページ制作に関するご相談・お見積りは、右下のチャットボットまたはメールにて承っております。
+      </p>
+      <a class="btn btn-primary" href="mailto:0449saika@gmail.com">0449saika@gmail.com へメールする</a>
+    </section>
+  </main>
+
+  <!-- チャットボット -->
+  <button class="chat-toggle" id="chatToggle" aria-label="チャットボットを開く">💬</button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <span>SiteCraft サポート</span>
+      <button class="chat-close" id="chatClose" aria-label="閉じる">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-quick" id="chatQuick">
+      <button data-q="料金">料金について</button>
+      <button data-q="制作期間">制作期間は？</button>
+      <button data-q="問い合わせ">問い合わせ方法</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="質問を入力してください…">
+      <button id="chatSend">送信</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- チャットボット（ルールベース・外部API不使用） ----------
+    const chatToggle = document.getElementById('chatToggle');
+    const chatPanel = document.getElementById('chatPanel');
+    const chatClose = document.getElementById('chatClose');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+    const chatQuick = document.getElementById('chatQuick');
+    const heroChatBtn = document.getElementById('heroChatBtn');
+
+    // キーワードと回答のペア（上から順に判定）
+    const faqRules = [
+      {
+        keywords: ['料金', '値段', '価格', 'いくら', '費用'],
+        answer: '料金の目安は、初期制作費 55,000円（税込）〜、月額費用 4,980円（税込）〜です。ページ数やご要望に応じてお見積りいたします。'
+      },
+      {
+        keywords: ['期間', 'どのくらい', '納期', '日数'],
+        answer: 'ヒアリングから公開まで、通常2〜4週間ほどで制作いたします。内容によって前後しますので、まずはご相談ください。'
+      },
+      {
+        keywords: ['スマホ', 'スマートフォン', 'モバイル', 'レスポンシブ'],
+        answer: 'はい、すべてのページをスマートフォンでも美しく見られるレスポンシブデザインで制作します。'
+      },
+      {
+        keywords: ['問い合わせ', '連絡', 'メール', '相談'],
+        answer: 'お問い合わせは 0449saika@gmail.com までメールをお送りください。担当者より折り返しご連絡いたします。'
+      },
+      {
+        keywords: ['実績', '事例'],
+        answer: 'SiteCraftは新しく始動したサービスのため実績は少ないですが、その分お客様一人ひとりに柔軟でスピーディーに対応できます。'
+      },
+      {
+        keywords: ['こんにちは', 'はじめまして', 'やあ'],
+        answer: 'こんにちは！SiteCraftのサポートボットです。料金や制作期間など、気になることをお気軽にお尋ねください。'
+      }
+    ];
+
+    const fallbackAnswer = 'ご質問ありがとうございます。詳しい内容は 0449saika@gmail.com までメールでお問い合わせいただけますと、担当者より丁寧にご案内いたします。';
+
+    function addMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.className = 'chat-msg ' + sender;
+      msg.textContent = text;
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function findAnswer(text) {
+      const lower = text.toLowerCase();
+      for (const rule of faqRules) {
+        if (rule.keywords.some(k => lower.includes(k.toLowerCase()))) {
+          return rule.answer;
+        }
+      }
+      return fallbackAnswer;
+    }
+
+    function handleUserInput(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      addMessage(trimmed, 'user');
+      setTimeout(() => addMessage(findAnswer(trimmed), 'bot'), 300);
+    }
+
+    function openChat() {
+      chatPanel.classList.add('open');
+      if (chatMessages.children.length === 0) {
+        addMessage('こんにちは！SiteCraftのサポートボットです。料金・制作期間・お問い合わせ方法など、なんでも聞いてください。', 'bot');
+      }
+      chatInput.focus();
+    }
+
+    chatToggle.addEventListener('click', () => {
+      chatPanel.classList.toggle('open');
+      if (chatPanel.classList.contains('open')) openChat();
+    });
+
+    heroChatBtn.addEventListener('click', openChat);
+    chatClose.addEventListener('click', () => chatPanel.classList.remove('open'));
+
+    chatSend.addEventListener('click', () => {
+      handleUserInput(chatInput.value);
+      chatInput.value = '';
+    });
+
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        handleUserInput(chatInput.value);
+        chatInput.value = '';
+      }
+    });
+
+    chatQuick.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-q]');
+      if (btn) handleUserInput(btn.dataset.q);
+    });
+  </script>
+</body>
+</html>
